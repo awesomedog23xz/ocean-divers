@@ -1,0 +1,52 @@
+[gd_scene load_steps=5 format=3 uid="uid://dby4njuingt7"]
+
+[ext_resource type="Script" uid="uid://bvjssf8jlkdxb" path="res://water.gd" id="1_qi1wl"]
+
+[sub_resource type="Shader" id="Shader_qi1wl"]
+code = "shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, filter_linear_mipmap;
+
+// Water properties
+uniform float time : hint_range(0, 1000);
+uniform float wave_strength : hint_range(0.0, 0.1);
+uniform vec2 wave_speed; // cannot use hint_range
+uniform vec4 water_color = vec4(0.0, 0.4, 0.7, 0.5); // default value directly
+
+void fragment() {
+    // Use SCREEN_UV for normalized UV coordinates
+    vec2 uv = SCREEN_UV;
+
+    // Simple wave distortion
+    uv.x += sin((uv.y + time * wave_speed.y) * 10.0) * wave_strength;
+    uv.y += cos((uv.x + time * wave_speed.x) * 10.0) * wave_strength;
+
+    // Sample the screen texture at distorted UV
+    vec4 screen = texture(screen_texture, uv);
+
+    // Blend the water color over the screen
+    COLOR = mix(screen, water_color, water_color.a);
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7wcun"]
+shader = SubResource("Shader_qi1wl")
+shader_parameter/time = 0.0
+shader_parameter/wave_strength = 0.0
+shader_parameter/wave_speed = Vector2(0, 0)
+shader_parameter/water_color = Vector4(0, 0.4, 0.7, 0.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qi1wl"]
+size = Vector2(1743.88, 340)
+
+[node name="water" type="Node2D"]
+script = ExtResource("1_qi1wl")
+
+[node name="Waterpoly" type="Polygon2D" parent="."]
+material = SubResource("ShaderMaterial_7wcun")
+
+[node name="WaterArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WaterArea"]
+position = Vector2(873, 824)
+shape = SubResource("RectangleShape2D_qi1wl")
