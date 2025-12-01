@@ -37,7 +37,7 @@ shader_parameter/wave_speed = Vector2(0, 0)
 shader_parameter/water_color = Vector4(0, 0.4, 0.7, 0.5)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qi1wl"]
-size = Vector2(1743.88, 340)
+size = Vector2(7165.94, 4937.5)
 
 [node name="water" type="Node2D"]
 script = ExtResource("1_qi1wl")
@@ -48,5 +48,5 @@ material = SubResource("ShaderMaterial_7wcun")
 [node name="WaterArea" type="Area2D" parent="."]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WaterArea"]
-position = Vector2(873, 824)
+position = Vector2(3595.03, 2903.25)
 shape = SubResource("RectangleShape2D_qi1wl")

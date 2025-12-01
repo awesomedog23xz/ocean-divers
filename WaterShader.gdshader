@@ -16,4 +16,3 @@ void fragment() {
 
     COLOR = mix(screen, water_color, water_color.a);
 }
-

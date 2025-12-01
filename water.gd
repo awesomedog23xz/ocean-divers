@@ -7,7 +7,7 @@ extends Node2D
 @export var speed: float = 2.0
 @export var wavelength: float = 120.0
 @export var damping: float = 0.98
-@export var depth: float = 2500.0
+@export var depth: float = 3000.0
 @export var color: Color = Color(0.2, 0.5, 1.0, 0.7)
 
 var poly: Polygon2D
