@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://dktygwu75q6fe"]
+[gd_scene load_steps=5 format=3 uid="uid://dktygwu75q6fe"]
 
 [ext_resource type="PackedScene" uid="uid://dhxgv7seq4cj0" path="res://water2.tscn" id="1_e2o6t"]
 [ext_resource type="PackedScene" uid="uid://die6453olrt4d" path="res://player.tscn" id="2_feb5d"]
+[ext_resource type="Script" uid="uid://bcqwmh5fsdtyp" path="res://parallax_bg.gd" id="3_fc0e3"]
+[ext_resource type="Texture2D" uid="uid://d3t0w46pi68dm" path="res://Assets/Back.png" id="3_feb5d"]
 
 [node name="Game" type="Node2D"]
 position = Vector2(18, -89)
@@ -15,3 +17,14 @@ position = Vector2(285, -9)
 [node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
 position = Vector2(1, 0)
 zoom = Vector2(2.5, 2.5)
+
+[node name="ParallaxBG" type="ParallaxBackground" parent="."]
+script = ExtResource("3_fc0e3")
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBG"]
+motion_mirroring = Vector2(512, 0)
+
+[node name="Back" type="Sprite2D" parent="ParallaxBG/ParallaxLayer"]
+position = Vector2(632, 328)
+scale = Vector2(4.18452, 3.6)
+texture = ExtResource("3_feb5d")
