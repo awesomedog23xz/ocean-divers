@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://lvhugm85o4kl"
-path="res://.godot/imported/Preview.png-777a705fea9d0ef48ac325c39f46b176.ctex"
+uid="uid://bogcbvivuyr7u"
+path="res://.godot/imported/vegetation_tree_palm.png-bc838989a7cc06f20d01c28ea1addba7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Preview.png"
-dest_files=["res://.godot/imported/Preview.png-777a705fea9d0ef48ac325c39f46b176.ctex"]
+source_file="res://Sprites/vegetation_tree_palm.png"
+dest_files=["res://.godot/imported/vegetation_tree_palm.png-bc838989a7cc06f20d01c28ea1addba7.ctex"]
 
 [params]
 

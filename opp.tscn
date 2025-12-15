@@ -1,0 +1,60 @@
+[gd_scene load_steps=9 format=3 uid="uid://d0s4cos06j07q"]
+
+[ext_resource type="Script" uid="uid://4jfx1dmvl8ag" path="res://opp.gd" id="1_8182q"]
+[ext_resource type="Texture2D" uid="uid://cm22um5m6yql6" path="res://Sprites/Octopus.png" id="1_rioyr"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8182q"]
+atlas = ExtResource("1_rioyr")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h02yy"]
+atlas = ExtResource("1_rioyr")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t2i2a"]
+atlas = ExtResource("1_rioyr")
+region = Rect2(256, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ng1nb"]
+atlas = ExtResource("1_rioyr")
+region = Rect2(384, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_p5kea"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8182q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h02yy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t2i2a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ng1nb")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pk48s"]
+radius = 36.0139
+
+[node name="Opp" type="CharacterBody2D"]
+script = ExtResource("1_8182q")
+
+[node name="idle" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_p5kea")
+frame_progress = 0.450212
+
+[node name="RayCastRight" type="RayCast2D" parent="."]
+target_position = Vector2(173, 0)
+
+[node name="RayCastLeft" type="RayCast2D" parent="."]
+target_position = Vector2(-156, -1)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-7, -4)
+shape = SubResource("CircleShape2D_pk48s")

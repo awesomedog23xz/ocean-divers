@@ -6,6 +6,9 @@ extends CharacterBody2D
 @export_group("Swimming")
 @export var swim_speed = 200.0
 
+
+
+
 # State variables
 var is_in_water = false
 var current_water_area = null

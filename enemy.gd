@@ -7,6 +7,25 @@ extends CharacterBody2D
 @export var gravity := 900.0          # gravity on land
 @export var water_gravity := 200.0    # weaker gravity in water
 
+@export var player: Node2D
+
+@export var speed = 300
+
+func _physics_process(delta):
+	var direction = Vector2()
+
+	if Input.is_action_pressed("ui_right"):
+		direction.x += 1
+	if Input.is_action_pressed("ui_left"):
+		direction.x -= 1
+	if Input.is_action_pressed("ui_down"):
+		direction.y += 1
+	if Input.is_action_pressed("ui_up"):
+		direction.y -= 1
+
+	velocity = direction.normalized() * speed
+	move_and_slide()
+
 var in_water := false
 @onready var anim: AnimatedSprite2D = $AnimatedSprite2D
 
